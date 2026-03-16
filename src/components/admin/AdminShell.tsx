@@ -1,0 +1,149 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import {
+  FileText,
+  FolderOpen,
+  Home,
+  LayoutGrid,
+  LogOut,
+  Settings,
+  Users,
+} from 'lucide-react'
+import { ADMIN_NAV_ITEMS, ADMIN_PROFILE, cn, getAdminTopTitle } from '@/lib/utils'
+import { clearAdminSession, getAdminSession } from '@/lib/admin/session'
+
+const iconMap = {
+  home: Home,
+  dashboard: LayoutGrid,
+  submissions: FolderOpen,
+  reports: FileText,
+  users: Users,
+  settings: Settings,
+} as const
+
+export default function AdminShell({ children }: Readonly<{ children: React.ReactNode }>) {
+  const pathname = usePathname()
+  const router = useRouter()
+  const topTitle = getAdminTopTitle(pathname)
+  const [sessionName, setSessionName] = useState(ADMIN_PROFILE.name)
+  const [sessionEmail, setSessionEmail] = useState(ADMIN_PROFILE.email)
+
+  useEffect(() => {
+    const session = getAdminSession()
+
+    if (session) {
+      setSessionName(session.name)
+      setSessionEmail(session.email)
+    }
+  }, [])
+
+  function handleLogout() {
+    try {
+      clearAdminSession()
+    } finally {
+      router.push('/login')
+    }
+  }
+
+  const [homeItem, ...adminItems] = ADMIN_NAV_ITEMS
+
+  return (
+    <div className="flex h-screen flex-col overflow-hidden bg-bg-grey">
+      <div className="h-3 bg-cics-maroon" />
+
+      <header className="border-b border-grey-200 bg-white px-6 py-3" aria-label="Admin context bar">
+        <div className="flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 no-underline">
+            <img src="/images/CICS SEAL.png" alt="CICS Seal" className="h-10 w-8 object-contain" />
+            <div>
+              <p className="text-[14px] font-semibold leading-tight text-cics-maroon">College of Education Repository</p>
+              <p className="text-[9px] leading-tight text-cics-maroon">University of Santo Tomas</p>
+            </div>
+          </Link>
+
+          <p className="text-sm font-medium text-grey-700">{topTitle}</p>
+        </div>
+      </header>
+
+      <div className="flex flex-1 min-h-0 overflow-hidden">
+        <aside className="flex w-[255px] min-h-0 shrink-0 flex-col border-r border-grey-200 bg-white" aria-label="Admin sidebar">
+          <nav className="flex-1 overflow-y-auto px-4 py-4" aria-label="Admin primary navigation">
+            {homeItem ? (() => {
+              const Icon = iconMap[homeItem.icon]
+              const active = pathname === homeItem.href
+
+              return (
+                <Link
+                  key={homeItem.href}
+                  href={homeItem.href}
+                  className={cn(
+                    'flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm no-underline transition-colors',
+                    active
+                      ? 'bg-cics-maroon text-white hover:text-white'
+                      : 'text-grey-700 hover:bg-cics-maroon-50 hover:text-cics-maroon'
+                  )}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span>{homeItem.label}</span>
+                </Link>
+              )
+            })() : null}
+
+            <div className="my-5 border-b border-grey-200" />
+
+            <div className="space-y-1">
+              {adminItems.map((item) => {
+              const Icon = iconMap[item.icon]
+              const active = pathname === item.href || (item.href === '/admin/submissions' && pathname.startsWith('/admin/submissions/'))
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                      'flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm no-underline transition-colors',
+                      active
+                        ? 'bg-cics-maroon text-white hover:text-white'
+                        : 'text-grey-700 hover:bg-cics-maroon-50 hover:text-cics-maroon'
+                  )}
+                >
+                    <Icon className="h-4 w-4" />
+                    <span>{item.label}</span>
+                </Link>
+              )
+              })}
+            </div>
+          </nav>
+
+          <div className="mt-auto shrink-0 border-t border-grey-300 px-4 py-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#c9dbff] text-[24px] font-medium text-[#3f62a8]">
+                {sessionName.charAt(0)}
+              </div>
+              <div>
+                <p className="text-sm font-medium text-grey-700">{sessionName}</p>
+                <p className="text-[12px] text-grey-500">{sessionEmail}</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-red-500 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cics-maroon focus-visible:ring-offset-1"
+            >
+              <LogOut className="h-4 w-4" />
+              Logout
+            </button>
+          </div>
+        </aside>
+
+        <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 overflow-y-auto px-5 py-4" aria-label="Admin main content">
+          {children}
+        </main>
+      </div>
+    </div>
+  )
+}
