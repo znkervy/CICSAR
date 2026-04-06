@@ -113,7 +113,9 @@ Use these at `/student/login`:
 - Styled sidebar search box to match the target reference.
 - Implemented 3 distinct admin dashboards (CS blue, IT green, IS orange) with dummy admin credentials.
 - Added logout confirmation prompt.
-- Removed admin-side direct submission entry points and blocked `/admin/submissions/new/*`.
+- Enabled both admin and student submission flows:
+  - Admin can add thesis via `/admin/submissions/new/*`
+  - Students can submit via `/student/submissions/new/*`
 - Added student portal with student-owned submission flow:
   - `/student/login`, `/student/dashboard`, `/student/submissions/new/*`
 - Added PRD guide for faster team development:

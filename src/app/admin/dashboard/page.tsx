@@ -93,13 +93,13 @@ export default function AdminDashboardPage() {
               </Link>
             </Button>
             <Button variant="ghost" asChild className="h-9 w-full justify-start rounded-md bg-grey-100 px-3 text-xs text-grey-700 hover:bg-grey-200">
-              <Link href="/admin/users" className="no-underline">
-                Manage Users
+              <Link href="/admin/submissions/new/permission" className="no-underline">
+                Add New Thesis
               </Link>
             </Button>
             <Button variant="ghost" asChild className="h-9 w-full justify-start rounded-md bg-grey-100 px-3 text-xs text-grey-700 hover:bg-grey-200">
-              <Link href="/admin/submissions" className="no-underline">
-                Open Submission Queue
+              <Link href="/admin/users" className="no-underline">
+                Manage Users
               </Link>
             </Button>
           </CardContent>

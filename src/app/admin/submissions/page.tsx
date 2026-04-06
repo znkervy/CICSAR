@@ -1,9 +1,10 @@
 "use client"
 
 import { useEffect, useMemo, useState } from 'react'
-import { CalendarDays, Eye } from 'lucide-react'
+import { CalendarDays, Eye, Plus } from 'lucide-react'
 import Link from 'next/link'
 import {
+  Button,
   Card,
   CardContent,
 } from '@/components/ui'
@@ -157,6 +158,14 @@ export default function AdminSubmissionsPage() {
       <AdminPageHeader
         title="Submissions"
         subtitle="Review and manage thesis submissions"
+        action={
+          <Button asChild className="h-9 rounded-md px-4 text-xs">
+            <Link href="/admin/submissions/new/permission" className="no-underline">
+              <Plus className="mr-1 h-4 w-4" />
+              Add Thesis
+            </Link>
+          </Button>
+        }
       />
 
       <AdminMetricCards cards={summaryCards} columnsClassName="sm:grid-cols-2 lg:grid-cols-5" compact />
