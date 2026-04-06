@@ -1,4 +1,5 @@
 import { CICSFooter, CICSHeader, SecondaryNav, Sidebar } from '@/components/layout'
+import Link from 'next/link'
 import { capstoneCollections } from '@/lib/utils/capstone-data'
 
 export default function CapstonePage() {
@@ -19,7 +20,7 @@ export default function CapstonePage() {
 
         <main className="flex-1 min-w-0 pt-7 pb-5">
           <p className="font-body text-[14px] leading-[30px] text-[#555] mb-3">
-            Capstone projects submitted by students from the different colleges
+            Capstone projects submitted by students from the different departments.
           </p>
 
           <div className="relative border-b border-[#d6d4d4] pb-[11px] mb-5">
@@ -32,9 +33,12 @@ export default function CapstonePage() {
           <div className="flex flex-col gap-5">
             {capstoneCollections.map((collection) => (
               <section key={collection.title} className="flex flex-col">
-                <span className="font-body text-[16px] leading-[30px] text-[#337ab7] w-fit">
+                <Link
+                  href={`/capstone/${collection.slug}`}
+                  className="font-body text-[16px] leading-[30px] text-[#337ab7] hover:underline w-fit"
+                >
                   {collection.title} ({collection.count})
-                </span>
+                </Link>
                 <p className="font-body text-[14px] leading-[20px] text-[#555]">
                   {collection.description}
                 </p>

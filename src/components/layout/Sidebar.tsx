@@ -29,23 +29,25 @@ export default function Sidebar() {
         <div className="bg-cics-maroon rounded-t px-4 py-2">
           <span className="font-heading text-[15px] font-bold uppercase tracking-wider text-white">SEARCH</span>
         </div>
-        <div className="flex flex-col gap-2 px-2 py-3">
-          <span className="font-body text-[13px] text-grey-700">Enter search terms:</span>
-          <form action="/search" method="get" className="flex items-center gap-2">
+        <div className="flex flex-col gap-1.5 px-[10px] py-3">
+          <span className="font-body text-[11px] leading-[14px] text-[#333]">Enter search terms:</span>
+          <form action="/search" method="get" className="flex items-center gap-1.5">
             <input
               type="text"
               name="q"
-              className="h-7 w-[120px] rounded-sm border-grey-400 px-2 text-xs focus:ring-1"
+              className="h-[22px] w-[96px] border border-[#c6c6c6] bg-[#f9f9f9] px-1.5 text-[11px] text-[#333] focus:outline-none focus:ring-1 focus:ring-cics-maroon"
               aria-label="Search terms"
             />
             <button
               type="submit"
-              className="h-7 rounded-sm border-grey-400 px-3 font-body text-xs text-grey-700 hover:bg-grey-50 hover:text-grey-700"
+              className="h-[22px] border border-[#a5a5a5] bg-[#efefef] px-2 font-body text-[10px] leading-none text-[#222] hover:bg-[#e6e6e6]"
             >
               Search
             </button>
           </form>
-          <SidebarLink href="/search">Advanced Search</SidebarLink>
+          <Link href="/search" className="font-body text-[12px] text-cics-maroon hover:underline transition-colors">
+            Advanced Search
+          </Link>
         </div>
       </div>
 

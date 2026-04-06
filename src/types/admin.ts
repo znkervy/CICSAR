@@ -97,6 +97,8 @@ export interface SelectOption {
 export interface AdminSession {
   name: string
   email: string
+  departmentCode: 'cs' | 'it' | 'is'
+  departmentName: string
   token: string
   loginAt: string
 }

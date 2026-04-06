@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
 import { CICSHeader, CICSFooter, SecondaryNav, Sidebar } from '@/components/layout'
-import { CollectionHeading, ThesisListItem } from '@/components/thesis'
-import { sampleThesisEntries, thesisCollections } from '@/lib/utils/theses-data'
+import { getThesisTracksByCollection, thesisCollections } from '@/lib/utils/theses-data'
 
 export const dynamicParams = false
 
@@ -24,6 +24,8 @@ export default function CollectionPage({ params }: Readonly<CollectionPageProps>
     notFound()
   }
 
+  const tracks = getThesisTracksByCollection(collection.slug)
+
   return (
     <div className="min-h-screen bg-bg-grey flex flex-col">
       <CICSHeader />
@@ -41,38 +43,31 @@ export default function CollectionPage({ params }: Readonly<CollectionPageProps>
         <Sidebar />
 
         <main className="flex-1 min-w-0 pt-7 pb-5">
-          <div className="max-w-[1029px] pt-4">
-          <div className="flex justify-end mb-5">
-            <CollectionHeading title={collection.title} />
+          <p className="font-body text-[14px] leading-[30px] text-[#555] mb-3">
+            Select a specialization track to view available thesis materials.
+          </p>
+
+          <div className="relative border-b border-[#d6d4d4] pb-[11px] mb-5">
+            <h1 className="font-heading text-[21px] leading-[30px] text-[#555]">
+              Specialization Tracks
+            </h1>
+            <div className="absolute left-0 bottom-[-1px] h-[3px] w-[145px] bg-[#f3aa2c] rounded-tr-[5px] rounded-br-[5px]" />
           </div>
 
-          <div className="w-full border-b border-[#dddddd] mb-8" />
-
-          <div className="flex flex-col gap-7">
-            {sampleThesisEntries.map((entry, index) => (
-              <ThesisListItem
-                key={entry.title}
-                entry={entry}
-                collectionSlug={collection.slug}
-                showDivider={index !== sampleThesisEntries.length - 1}
-              />
+          <div className="flex flex-col gap-5">
+            {tracks.map((track) => (
+              <section key={track.slug} className="flex flex-col">
+                <Link
+                  href={`/theses/${collection.slug}/${track.slug}`}
+                  className="font-body text-[16px] leading-[30px] text-[#337ab7] hover:underline w-fit"
+                >
+                  {track.title} ({track.count})
+                </Link>
+                <p className="font-body text-[14px] leading-[20px] text-[#555]">
+                  {track.description}
+                </p>
+              </section>
             ))}
-          </div>
-
-          <div className="flex items-center justify-center gap-2 mt-10 text-[13px] font-body">
-            <button type="button" className="text-[#888888]">«</button>
-            <button type="button" className="bg-cics-maroon text-white px-2 py-0.5 rounded-sm">1</button>
-            <button type="button" className="text-[#337ab7]">2</button>
-            <button type="button" className="text-[#337ab7]">3</button>
-            <button type="button" className="text-[#337ab7]">4</button>
-            <button type="button" className="text-[#337ab7]">5</button>
-            <button type="button" className="text-[#337ab7]">6</button>
-            <button type="button" className="text-[#337ab7]">7</button>
-            <button type="button" className="text-[#337ab7]">8</button>
-            <button type="button" className="text-[#337ab7]">9</button>
-            <button type="button" className="text-[#337ab7]">10</button>
-            <button type="button" className="text-[#888888]">»</button>
-          </div>
           </div>
         </main>
       </div>

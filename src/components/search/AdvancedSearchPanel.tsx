@@ -25,7 +25,7 @@ type Criteria = {
   query: string
 }
 
-const DEFAULT_COLLECTION_SLUG = 'department-of-secondary-education'
+const DEFAULT_COLLECTION_SLUG = 'department-of-computer-science/core-computer-science'
 const DATE_PATTERN = 'MM/dd/yyyy'
 const ENTRY_DATE_PATTERNS = ['MMMM yyyy', 'MMM yyyy', 'MMMM d, yyyy', 'MMM d, yyyy', 'MM/dd/yyyy', 'yyyy-MM-dd'] as const
 const MAX_CRITERIA = 5

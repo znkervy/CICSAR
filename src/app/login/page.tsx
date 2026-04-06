@@ -12,7 +12,7 @@ import {
 import { Button, Card, Input, Label } from '@/components/ui'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { validateAdmin, createAdminToken, SAMPLE_ADMIN } from '@/lib/mock-admin'
+import { createAdminToken, findAdminAccount, SAMPLE_ADMIN, SAMPLE_ADMINS } from '@/lib/mock-admin'
 import { setAdminSession } from '@/lib/admin/session'
 
 export default function LoginPage() {
@@ -26,12 +26,16 @@ export default function LoginPage() {
     e.preventDefault()
     setError(null)
 
-    if (validateAdmin(email.trim(), password)) {
-      const normalizedEmail = email.trim()
+    const normalizedEmail = email.trim()
+    const matchedAdmin = findAdminAccount(normalizedEmail, password)
+
+    if (matchedAdmin) {
       const token = createAdminToken(normalizedEmail)
       setAdminSession({
-        name: SAMPLE_ADMIN.name,
+        name: matchedAdmin.name,
         email: normalizedEmail,
+        departmentCode: matchedAdmin.departmentCode,
+        departmentName: matchedAdmin.departmentName,
         token,
         loginAt: new Date().toISOString(),
       })
@@ -66,7 +70,7 @@ export default function LoginPage() {
               Admin Portal
             </h1>
             <p className="mt-1 font-body text-[16px] leading-[24px] text-[#888888]">
-              SAGE Thesis Repository System
+              SPARK Repository System
             </p>
           </div>
 
@@ -154,6 +158,27 @@ export default function LoginPage() {
             <p className="mt-2 text-[12px] text-[#a0a0a0]">
               Contact IT support for account issues or access requests
             </p>
+          </div>
+
+          <div className="mt-4 rounded-[12px] border border-[#cfe9e2] bg-[#ecfdf5] p-4 text-center">
+            <p className="text-[13px] text-[#3f5d57] mb-2">Student account access</p>
+            <Link
+              href="/student/login"
+              className="inline-flex items-center justify-center rounded-[8px] bg-[#0f766e] px-4 py-2 text-[13px] font-medium text-white no-underline hover:text-white"
+            >
+              Open Student Portal Login
+            </Link>
+          </div>
+
+          <div className="mt-5 rounded-[12px] border border-[#d9d9d9] bg-white/90 p-4">
+            <p className="font-body text-[13px] font-semibold text-[#1A1A2E] mb-2">Dummy Admin Credentials</p>
+            <div className="space-y-2 text-[12px] text-[#5d5d5d]">
+              {SAMPLE_ADMINS.map((account) => (
+                <p key={account.email}>
+                  {account.departmentName}: <span className="font-medium">{account.email}</span> / <span className="font-medium">{account.password}</span>
+                </p>
+              ))}
+            </div>
           </div>
         </section>
       </div>

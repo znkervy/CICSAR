@@ -44,10 +44,10 @@ const BreadcrumbPage = React.forwardRef<HTMLSpanElement, React.ComponentPropsWit
 )
 BreadcrumbPage.displayName = 'BreadcrumbPage'
 
-const BreadcrumbSeparator = ({ children, className, ...props }: React.ComponentProps<'li'>) => (
-  <li aria-hidden="true" className={cn('[&>svg]:size-3.5 text-[#888888]', className)} {...props}>
+const BreadcrumbSeparator = ({ children, className, ...props }: React.ComponentProps<'span'>) => (
+  <span aria-hidden="true" className={cn('[&>svg]:size-3.5 text-[#888888]', className)} {...props}>
     {children ?? <ChevronRight />}
-  </li>
+  </span>
 )
 BreadcrumbSeparator.displayName = 'BreadcrumbSeparator'
 

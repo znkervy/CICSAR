@@ -6,14 +6,20 @@ import { TypographyMeta, TypographyP } from '@/components/ui'
 interface ThesisListItemProps {
   entry: ThesisEntry
   collectionSlug: string
+  basePath?: '/theses' | '/capstone'
   showDivider?: boolean
 }
 
-export default function ThesisListItem({ entry, collectionSlug, showDivider = true }: Readonly<ThesisListItemProps>) {
+export default function ThesisListItem({
+  entry,
+  collectionSlug,
+  basePath = '/theses',
+  showDivider = true,
+}: Readonly<ThesisListItemProps>) {
   return (
     <article className={`flex flex-col gap-2 pb-5 ${showDivider ? 'border-b border-[#dddddd]' : ''}`}>
       <Link
-        href={`/theses/${collectionSlug}/${entry.slug}`}
+        href={`${basePath}/${collectionSlug}/${entry.slug}`}
         className="font-body text-[16px] leading-[22px] text-[#337ab7] hover:underline w-full text-left"
       >
         {entry.title}

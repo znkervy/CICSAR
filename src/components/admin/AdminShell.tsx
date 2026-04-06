@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { ADMIN_NAV_ITEMS, ADMIN_PROFILE, cn, getAdminTopTitle } from '@/lib/utils'
 import { clearAdminSession, getAdminSession } from '@/lib/admin/session'
+import { getAdminTheme } from '@/lib/admin/theme'
 
 const iconMap = {
   home: Home,
@@ -32,6 +33,8 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
   const [authorized, setAuthorized] = useState(false)
   const [sessionName, setSessionName] = useState(ADMIN_PROFILE.name)
   const [sessionEmail, setSessionEmail] = useState(ADMIN_PROFILE.email)
+  const [departmentCode, setDepartmentCode] = useState<'cs' | 'it' | 'is'>('cs')
+  const theme = getAdminTheme(departmentCode)
 
   useEffect(() => {
     const session = getAdminSession()
@@ -43,6 +46,7 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
 
     setSessionName(session.name)
     setSessionEmail(session.email)
+    setDepartmentCode(session.departmentCode)
     setAuthorized(true)
   }, [router])
 
@@ -51,6 +55,12 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
   }
 
   function handleLogout() {
+    const shouldLogout = window.confirm('Are you sure you want to log out?')
+
+    if (!shouldLogout) {
+      return
+    }
+
     try {
       clearAdminSession()
     } finally {
@@ -62,15 +72,17 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-bg-grey">
-      <div className="h-3 bg-cics-maroon" />
+      <div className="h-3" style={{ backgroundColor: theme.accentHex }} />
 
       <header className="border-b border-grey-200 bg-white px-6 py-3" aria-label="Admin context bar">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 no-underline">
             <Image src="/images/CICS SEAL.png" alt="CICS Seal" width={32} height={40} className="h-10 w-8 object-contain" />
             <div>
-              <p className="text-[14px] font-semibold leading-tight text-cics-maroon">College of Education Repository</p>
-              <p className="text-[9px] leading-tight text-cics-maroon">University of Santo Tomas</p>
+              <p className="text-[14px] font-semibold leading-tight" style={{ color: theme.accentDark }}>
+                {theme.departmentName} Admin Portal
+              </p>
+              <p className="text-[9px] leading-tight" style={{ color: theme.accentDark }}>University of Santo Tomas</p>
             </div>
           </Link>
 
@@ -91,10 +103,9 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
                   href={homeItem.href}
                   className={cn(
                     'flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm no-underline transition-colors',
-                    active
-                      ? 'bg-cics-maroon text-white hover:text-white'
-                      : 'text-grey-700 hover:bg-cics-maroon-50 hover:text-cics-maroon'
+                    active ? 'text-white hover:text-white' : 'text-grey-700'
                   )}
+                  style={active ? { backgroundColor: theme.accentHex } : undefined}
                 >
                   <Icon className="h-4 w-4" />
                   <span>{homeItem.label}</span>
@@ -115,10 +126,9 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
                   href={item.href}
                   className={cn(
                       'flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm no-underline transition-colors',
-                      active
-                        ? 'bg-cics-maroon text-white hover:text-white'
-                        : 'text-grey-700 hover:bg-cics-maroon-50 hover:text-cics-maroon'
+                      active ? 'text-white hover:text-white' : 'text-grey-700'
                   )}
+                  style={active ? { backgroundColor: theme.accentHex } : undefined}
                 >
                     <Icon className="h-4 w-4" />
                     <span>{item.label}</span>
@@ -130,7 +140,10 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
 
           <div className="mt-auto shrink-0 border-t border-grey-300 px-4 py-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#c9dbff] text-[24px] font-medium text-[#3f62a8]">
+              <div
+                className="flex h-11 w-11 items-center justify-center rounded-full text-[24px] font-medium"
+                style={{ backgroundColor: theme.badgeBg, color: theme.badgeText }}
+              >
                 {sessionName.charAt(0)}
               </div>
               <div>
@@ -142,7 +155,8 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
             <button
               type="button"
               onClick={handleLogout}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-red-500 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cics-maroon focus-visible:ring-offset-1"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-red-500 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
+              style={{ ['--tw-ring-color' as string]: theme.accentHex }}
             >
               <LogOut className="h-4 w-4" />
               Logout

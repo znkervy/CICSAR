@@ -24,6 +24,10 @@ export function getAdminSession(): AdminSession | null {
       return null
     }
 
+    if (!parsed.departmentCode || !parsed.departmentName) {
+      return null
+    }
+
     return parsed
   } catch {
     return null
